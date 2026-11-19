@@ -132,8 +132,8 @@ copyright = (
 # -- Substitutions -----------------------------------------------------------
 # .. |dlam|  replace:: :math:`\frac{{\d\lambda}}{{\d Re}}`
 rst_epilog = rf"""
-.. |dlam|  replace:: :math:`\dv{{\lambda}}{{Re}}`
-.. |dlam_prose|  replace:: :math:`\d \lambda / \d Re`
+.. |dlam| replace:: :math:`\dv{{\lambda}}{{Re}}`
+.. |dlam_prose| replace:: :math:`\d \lambda / \d Re`
 .. |project| replace:: {project}
 """
 
@@ -146,6 +146,8 @@ mathjax3_config = {
             "dv": [r"\frac{\d #1}{\d #2}", 2],
             # partial derivative
             "pdv": [r"\frac{\partial #1}{\partial #2}", 2],
+            # text subscript
+            "tsub": [r"#1_{\mathrm{#2}}", 2],
         }
     }
 }
