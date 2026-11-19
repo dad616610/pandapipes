@@ -5,15 +5,15 @@ drop equation depends on the fluid model (incompressible or compressible).
 
 |project| provides several built-in models. All friction factor models implement
 the :class:`~FrictionFactorModel` protocol and provide both :math:`\lambda` and
-its derivative |dlam_prose|,
+its derivative |dlam|,
 which is essential for :ref:`constructing the Jacobian matrix <jacobian>`
 in the Newton‑Raphson solver.
 
 Since :math:`\lambda` decreases as the Reynolds number increases
-(as seen in the Moody chart), |dlam_prose|
+(as seen in the Moody chart), |dlam|
 must be negative in **individual models**.
 Inside the transition range of :class:`RegimeAwareFrictionModel`,
-|dlam_prose| is instead positive -- the blend shifts
+|dlam| is instead positive -- the blend shifts
 toward the higher-:math:`\lambda` turbulent model as Re increases,
 so the transitional :math:`\lambda` rises even though each endpoint model
 individually decreases.
@@ -41,9 +41,9 @@ FrictionFactorResult: TypeAlias = tuple[
 class FrictionFactorModel(Protocol):
     r"""Protocol for computing the Darcy-Weisbach friction factor
     :math:`\lambda` and its derivative with respect to the Reynolds number
-    :math:`Re`, namely |dlam_prose|.
+    :math:`Re`, namely |dlam|.
 
-    The conversion to :math:`\d\lambda / \d\mdot`, which the
+    The conversion to :math:`\dvi{\lambda}{\mdot}`, which the
     solver requires, is applied at the call site.
 
     Examples:
@@ -73,7 +73,7 @@ class FrictionFactorModel(Protocol):
 
         :param k_over_D: Relative roughness :math:`k/D`.
         :param re: Reynolds number :math:`Re`.
-        :return: Tuple of :math:`\lambda` and |dlam_prose|.
+        :return: Tuple of :math:`\lambda` and |dlam|.
         """
         ...
 
@@ -91,7 +91,7 @@ class Laminar(FrictionFactorModel):
 
         .. math::
             \lambda &= \frac{64}{Re} \\
-            \dv{\lambda}{Re} &= - \frac{64}{Re^2}.
+            \dlam &= - \frac{64}{Re^2}.
         """
         lambda_ = 64 / re
         dlambda_dre = -64 / re**2
@@ -112,7 +112,7 @@ class Nikuradse(FrictionFactorModel):
 
         .. math::
            \lambda &= \frac{64}{Re} \;+\; \frac{1}{\left( -2\log_{10} \left( \frac{k/D}{3.71} \right) \right)^2} \\
-           \dv{\lambda}{Re} &= -\frac{64}{Re^2}.
+           \dlam &= -\frac{64}{Re^2}.
         """
         laminar = 64 / re
         nikuradse = 1 / (-2 * np.log10(k_over_D / 3.71)) ** 2
@@ -146,11 +146,11 @@ class SwameeJain(FrictionFactorModel):
             a = 0.25(\ln 10)^2, \quad
             x = \frac{k/D}{3.7} + \frac{5.74}{Re^{0.9}}.
 
-        |dlam_prose| is obtained as follows:
+        |dlam| is obtained as follows:
 
         .. math::
             \begin{aligned}
-                \dv{\lambda}{Re}
+                \dlam
                 &= \dv{\lambda}{x} \cdot \dv{x}{Re} \\
                 &= \left( -\frac{2a}{x(\ln x)^3} \right)
                 \left( -5.74 \cdot 0.9 \, Re^{-1.9} \right) \\
@@ -242,7 +242,7 @@ class Colebrook(FrictionFactorModel):
             \qquad
             x = \frac{k/D}{3.71} + \frac{2.51}{Re\,\sqrt{\lambda}}.
 
-        To derive |dlam_prose|, define the implicit function
+        To derive |dlam|, define the implicit function
 
         .. math::
             F(\lambda, Re) = \lambda^{-1/2} + 2\log_{10}(x) = 0.
@@ -261,12 +261,12 @@ class Colebrook(FrictionFactorModel):
         Implicit differentiation gives
 
         .. math::
-            \dv{\lambda}{Re} = -\left( \pdv{F}{Re} \right) / \left( \pdv{F}{\lambda} \right).
+            \dlam = -\left( \pdv{F}{Re} \right) / \left( \pdv{F}{\lambda} \right).
 
         Substituting and simplifying (the :math:`\sqrt{\lambda}` and :math:`x` terms cancel) yields:
 
         .. math::
-            \dv{\lambda}{Re} = - \frac{10.04\,\lambda}{\left(\ln(10)\,Re\,x + 5.02\right) Re}.
+            \dlam = - \frac{10.04\,\lambda}{ \left( \ln(10)\,Re\,x + 5.02 \right) Re }.
         """
         # TODO: move this import to top level if possible
         from pandapipes.pf.pipeflow_setup import PipeflowNotConverged
@@ -312,7 +312,7 @@ class TransitionStrategy(Protocol):
         this method.
 
     Implementations must be :math:`C^1`-continuous: both
-    :math:`\lambda` and |dlam_prose| must match the
+    :math:`\lambda` and |dlam| must match the
     corresponding laminar and turbulent endpoint values, so the
     friction factor and its mass-flow derivative are continuous across
     the regime boundaries.
@@ -340,7 +340,7 @@ class TransitionStrategy(Protocol):
         :param re_turb: Lower Reynolds number of the turbulent regime.
         :param f_lam: Laminar friction factor model.
         :param f_turb: Turbulent friction factor model.
-        :return: Tuple of :math:`\lambda` and |dlam_prose|.
+        :return: Tuple of :math:`\lambda` and |dlam|.
         """
 
 
@@ -355,7 +355,7 @@ def hermite_log(
 ) -> FrictionFactorResult:
     r"""Cubic Hermite blending strategy for the laminar-turbulent transition.
 
-    The blend matches both :math:`\lambda` and |dlam_prose| at the endpoints
+    The blend matches both :math:`\lambda` and |dlam| at the endpoints
     :math:`Re_\rlam` and :math:`Re_\rturb`, so the friction
     factor and its derivative with respect to Reynolds number are continuous
     across the regime boundaries.
@@ -363,7 +363,7 @@ def hermite_log(
     The interpolation is carried out in the log-log coordinates
 
     .. math::
-        X = \ln Re, \qquad Y = \ln\left(\lambda\,Re^2\right).
+        X = \ln Re, \qquad Y = \ln\left( \lambda\,Re^2 \right).
 
     In these coordinates the laminar regime (:math:`\lambda = 64/Re`) is a
     line of slope 1 (:math:`Y = \ln 64 + X`), and the fully rough regime
@@ -372,7 +372,7 @@ def hermite_log(
     between two straight asymptotes.
 
     The endpoint data for the cubic Hermite interpolant in
-    :math:`T = (X - X_{\mathrm{lam}})/(X_{\mathrm{turb}} - X_{\mathrm{lam}})` are
+    :math:`T = (X - X_\rlam) / (X_\rturb - X_\rlam)` are
 
     .. math::
         Y_i = \ln\lambda_i + 2\ln Re_i,
@@ -389,8 +389,8 @@ def hermite_log(
     .. math::
         \dv{Y}{X}
         &= \dv{Y}{Re} \dv{Re}{X}
-         = \left(\frac{1}{\lambda} \dv{\lambda}{Re} + \frac{2}{Re}\right) Re \\
-        &= \frac{Re}{\lambda} \dv{\lambda}{Re} + 2 \\
+         = \left( \frac{1}{\lambda} \dlam + \frac{2}{Re} \right) Re \\
+        &= \frac{Re}{\lambda} \dlam + 2 \\
          \Longrightarrow\quad
          M_i &= \frac{Re_i}{\lambda_i} \dv{\lambda_i}{Re} + 2.
 
@@ -400,7 +400,7 @@ def hermite_log(
     .. math::
         \lambda = \frac{e^Y}{Re^2},
         \qquad
-        \dv{\lambda}{Re}
+        \dlam
         = \frac{\lambda}{Re}\left( \dv{Y}{X} - 2 \right).
     """
     # same-shape arrays for the protocol
@@ -474,7 +474,7 @@ def smoothstep(
     Its derivative with respect to Reynolds number is
 
     .. math::
-        \dv{\lambda}{Re}
+        \dlam
          = \dv{ \lambda_\rlam }{Re}
          + s\left( \dv{ \lambda_\rturb }{Re} - \dv{ \lambda_\rlam }{Re} \right)
          + \dv{s}{Re}\left( \lambda_\rturb - \lambda_\rlam \right).
@@ -553,7 +553,7 @@ class RegimeAwareFrictionModel(FrictionFactorModel):
         k_over_D: Float64_1D,
         re: Float64_1D,
     ) -> FrictionFactorResult:
-        r"""Compute :math:`\lambda` and |dlam_prose| by regime.
+        r"""Compute :math:`\lambda` and |dlam| by regime.
 
         Dispatches each element of :math:`Re` to the corresponding branch --
         laminar, transition, or turbulent -- based on its regime.
