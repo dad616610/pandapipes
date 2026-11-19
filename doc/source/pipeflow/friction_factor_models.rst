@@ -94,6 +94,6 @@ provided as a lower-cost alternative for callers whose convergence is
 insensitive to the transition shape.
 
 Neither shape has been shown to improve convergence in the pipeflow
-solver: on pandapipes test networks, both strategies produced identical
+solver: on |project| test networks, both strategies produced identical
 iteration counts. The choice is a matter of preferred transition shape
 rather than demonstrated robustness.

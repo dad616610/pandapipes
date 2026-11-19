@@ -1,9 +1,9 @@
 r"""
 The friction factor :math:`\lambda` appears in the Darcy‑Weisbach type
-pressure drop equations used by pandapipes. The exact form of the pressure
+pressure drop equations used by |project|. The exact form of the pressure
 drop equation depends on the fluid model (incompressible or compressible).
 
-pandapipes provides several built-in models. All friction factor models implement
+|project| provides several built-in models. All friction factor models implement
 the :class:`~FrictionFactorModel` protocol and provide both :math:`\lambda` and
 its derivative |dlam_prose|,
 which is essential for :ref:`constructing the Jacobian matrix <jacobian>`
@@ -307,7 +307,7 @@ class TransitionStrategy(Protocol):
     r"""Protocol for a laminar-turbulent transition blending strategy.
 
     .. note::
-        pandapipes guarantees that
+        |project| guarantees that
         :math:`0 < Re_\rlam  < Re_\rturb` are passed to
         this method.
 
