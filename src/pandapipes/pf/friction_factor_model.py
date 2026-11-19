@@ -308,7 +308,7 @@ class TransitionStrategy(Protocol):
 
     .. note::
         pandapipes guarantees that
-        :math:`0 < Re_{\mathrm{lam}} < Re_{\mathrm{turb}}` are passed to
+        :math:`0 < \tsub{Re}{lam}  < \tsub{Re}{turb}` are passed  to
         this method.
 
     Implementations must be :math:`C^1`-continuous: both
@@ -356,7 +356,7 @@ def hermite_log(
     r"""Cubic Hermite blending strategy for the laminar-turbulent transition.
 
     The blend matches both :math:`\lambda` and |dlam_prose| at the endpoints
-    :math:`Re_{\mathrm{lam}}` and :math:`Re_{\mathrm{turb}}`, so the friction
+    :math:`\tsub{Re}{lam}` and :math:`\tsub{Re}{turb}`, so the fricti on
     factor and its derivative with respect to Reynolds number are continuous
     across the regime boundaries.
 
@@ -458,14 +458,14 @@ def smoothstep(
     cubic smoothstep weight. In the normalized coordinate
 
     .. math::
-        t = \frac{Re - Re_{\mathrm{lam}}}{Re_{\mathrm{turb}} - Re_{\mathrm{lam}}},
+        t = \frac{ Re - \tsub{Re}{lam} }{ \tsub{Re}{turb} - \tsub{Re}{lam} },
         \qquad
         s(t) = 3t^2 - 2t^3,
 
     the friction factor is
 
     .. math::
-        \lambda = (1 - s)\,\lambda_{\mathrm{lam}} + s\,\lambda_{\mathrm{turb}}.
+        \lambda = (1 - s)\,\tsub{\lambda}{lam} + s\,\tsub{\lambda}{turb}.
 
     Because :math:`s(0) = 0`, :math:`s(1) = 1`, and :math:`s'(0) = s'(1) = 0`,
     both :math:`\lambda` and :math:`d\lambda/dRe` are continuous at the
@@ -475,16 +475,16 @@ def smoothstep(
 
     .. math::
         \dv{\lambda}{Re}
-         = \dv{\lambda_{\mathrm{lam}}}{Re}
-         + s\left( \dv{\lambda_{\mathrm{turb}}}{Re} - \dv{\lambda_{\mathrm{lam}}}{Re} \right)
-         + \dv{s}{Re}\left( \lambda_{\mathrm{turb}} - \lambda_{\mathrm{lam}} \right).
+         = \dv{ \tsub{\lambda}{lam} }{Re}
+         + s\left( \dv{ \tsub{\lambda}{turb} }{Re} - \dv{ \tsub{\lambda}{lam} }{Re} \right)
+         + \dv{s}{Re}\left( \tsub{\lambda}{turb} - \tsub{\lambda}{lam} \right).
 
     The weight derivative follows from the chain rule:
 
     .. math::
         \dv{s}{Re}
         = \dv{s}{t} \dv{t}{Re}
-        = \frac{6t(1 - t)}{Re_{\mathrm{turb}} - Re_{\mathrm{lam}}}.
+        = \frac{6t(1 - t)}{\tsub{Re}{turb} - \tsub{Re}{lam}}.
     """
     t = (re - re_lam) / (re_turb - re_lam)
     t_sq = t * t
@@ -512,23 +512,23 @@ class RegimeAwareFrictionModel(FrictionFactorModel):
     .. math::
         \lambda(Re) =
         \begin{cases}
-            \lambda_{\mathrm{lam}}(Re), & Re \le Re_{\mathrm{lam}}, \\
-            \lambda_{\mathrm{trans}}(Re), &
-                Re_{\mathrm{lam}} < Re < Re_{\mathrm{turb}}, \\
-            \lambda_{\mathrm{turb}}(Re), & Re_{\mathrm{turb}} \le Re,
+            \tsub{\lambda}{lam}(Re), & Re \le \tsub{Re}{lam}, \\
+            \tsub{\lambda}{trans}(Re), &
+                \tsub{Re}{lam} < Re < \tsub{Re}{turb}, \\
+            \tsub{\lambda}{turb}(Re), & \tsub{Re}{turb} \le Re,
         \end{cases}
 
-    where :math:`\lambda_{\mathrm{trans}}` is computed by
+    where :math:`\tsub{\lambda}{trans}` is computed by
     ``transition_strategy``.
 
     The composite function is :math:`C^1`-continuous
     provided ``transition_strategy`` is, as required by
     :class:`TransitionStrategy`.
 
-    :param laminar: Model used for :math:`Re \le Re_{\mathrm{lam}}`.
-    :param turbulent: Model used for :math:`Re_{\mathrm{turb}} \le Re`.
+    :param laminar: Model used for :math:`Re \le \tsub{Re}{lam}`.
+    :param turbulent: Model used for :math:`\tsub{Re}{turb} \le Re`.
     :param transition_strategy: Strategy that blends the two models in
-        :math:`Re_{\mathrm{lam}} < Re < Re_{\mathrm{turb}}`. Must be
+        :math:`\tsub{Re}{lam} <  Re  < \tsub{Re}{turb}`. Must  be
         :math:`C^1`-continuous (see :class:`TransitionStrategy`).
     :param re_lam: Upper Reynolds number of the laminar regime. Must be
         positive.
