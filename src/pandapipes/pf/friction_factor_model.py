@@ -43,7 +43,7 @@ class FrictionFactorModel(Protocol):
     :math:`\lambda` and its derivative with respect to the Reynolds number
     :math:`Re`, namely |dlam|.
 
-    The conversion to :math:`\dvi{\lambda}{\mdot}`, which the
+    The conversion to :math:`\idv{\lambda}{\mdot}`, which the
     solver requires, is applied at the call site.
 
     Examples:

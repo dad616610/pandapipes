@@ -132,7 +132,7 @@ copyright = (
 # -- Substitutions -----------------------------------------------------------
 
 rst_epilog = rf"""
-.. |dlam| replace:: :math:`\dvi{{\lambda}}{{Re}}`
+.. |dlam| replace:: :math:`\idv{{\lambda}}{{Re}}`
 .. |project| replace:: {project}
 """
 
@@ -145,8 +145,8 @@ mathjax3_config = {
             "mdot": r"\dot{m}",
             # ordinary derivative
             "dv": [r"\frac{\dd #1}{\dd #2}", 2],
-            # inline form
-            "dvi": [r"\dd #1 / \dd #2", 2],
+            # inline form of derivative
+            "idv": [r"\dd #1 / \dd #2", 2],
             # partial derivative
             "pdv": [r"\frac{\partial #1}{\partial #2}", 2],
             # lambda derivative
