@@ -59,7 +59,7 @@ in the shape of the interior transition.
 
 .. rubric:: Transition Shape
 
-The figure shows :math:`\lambda` (left) and :math:`d\lambda / dRe` (right)
+The figure shows :math:`\lambda` (left) and |dlam_prose| (right)
 as functions of :math:`Re` for the full-regime function built with both strategies.
 
 .. figure:: hermite_vs_smoothstep_single_roughness.png
@@ -67,9 +67,9 @@ as functions of :math:`Re` for the full-regime function built with both strategi
     :alt: Friction factor and its derivative across the regime boundaries for both transition strategies
     :align: center
 
-    :math:`\lambda` (left) and :math:`d\lambda / dRe` (right) across the regime boundaries.
+    :math:`\lambda` (left) and |dlam_prose| (right) across the regime boundaries.
 
-Note that :math:`d\lambda / dRe` is positive inside the
+Note that |dlam_prose| is positive inside the
 transition: :math:`\lambda` rises from its laminar to its turbulent
 value as the blend weight shifts, even though each endpoint model
 individually decreases with :math:`Re`.
