@@ -307,9 +307,8 @@ class TransitionStrategy(Protocol):
     r"""Protocol for a laminar-turbulent transition blending strategy.
 
     .. note::
-        |project| guarantees that
-        :math:`0 < Re_\rlam  < Re_\rturb` are passed to
-        this method.
+        |project| guarantees that the bounds passed to this method
+        satisfy :math:`0 < Re_\rlam  < Re_\rturb`.
 
     Implementations must be :math:`C^1`-continuous: both
     :math:`\lambda` and |dlam| must match the
@@ -526,7 +525,7 @@ class RegimeAwareFrictionModel(FrictionFactorModel):
     :param laminar: Model used for :math:`Re \le Re_\rlam`.
     :param turbulent: Model used for :math:`Re_\rturb \le Re`.
     :param transition_strategy: Strategy that blends the two models in
-        :math:`Re_\rlam <  Re  < Re_\rturb`. Must  be
+        :math:`Re_\rlam < Re < Re_\rturb`. Must be
         :math:`C^1`-continuous (see :class:`TransitionStrategy`).
     :param re_lam: Upper Reynolds number of the laminar regime. Must be
         positive.
