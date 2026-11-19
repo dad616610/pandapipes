@@ -287,8 +287,13 @@ latex_elements = {
 # Grouping the document tree into LaTeX files. List of tuples
 # (source start file, target name, title, author, documentclass [howto/manual]).
 latex_documents = [
-  ('latex_index', 'pandapower.tex', u'pandapower Documentation',
-   'Fraunhofer IEE\\\ Universit\\"{a}t Kassel', 'manual'),
+    (
+        "latex_index",
+        "pandapower.tex",
+        "pandapower Documentation",
+        r'Fraunhofer IEE\\ Universit\\"{a}t Kassel',
+        "manual",
+    ),
 ]
 
 # The name of an image file (relative to this directory) to place at the top of
@@ -317,8 +322,13 @@ latex_show_pagerefs = True
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
 man_pages = [
-    ('index', 'jsonpy', u'jsonpy Documentation',
-     ['Fraunhofer IEE', 'Kassel University'], 1)
+    (
+        "index",
+        "jsonpy",
+        "jsonpy Documentation",
+        ["Fraunhofer IEE", "Kassel University"],
+        1,
+    )
 ]
 
 # If true, show URL addresses after external links.
@@ -331,9 +341,15 @@ man_pages = [
 # (source start file, target name, title, author,
 #  dir menu entry, description, category)
 texinfo_documents = [
-  ('index', 'jsonpy', u'jsonpy Documentation',
-   ['Fraunhofer IEE', 'Kassel University'], 'jsonpy', 'One line description of project.',
-   'Miscellaneous'),
+    (
+        "index",
+        "jsonpy",
+        "jsonpy Documentation",
+        ["Fraunhofer IEE", "Kassel University"],
+        "jsonpy",
+        "One line description of project.",
+        "Miscellaneous",
+    ),
 ]
 
 # Documents to append as an appendix to all manuals.
