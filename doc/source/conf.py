@@ -130,10 +130,9 @@ copyright = (
 )
 
 # -- Substitutions -----------------------------------------------------------
-# .. |dlam|  replace:: :math:`\frac{{\d\lambda}}{{\d Re}}`
+
 rst_epilog = rf"""
-.. |dlam| replace:: :math:`\dv{{\lambda}}{{Re}}`
-.. |dlam_prose| replace:: :math:`\d \lambda / \d Re`
+.. |dlam| replace:: :math:`\dvi{{\lambda}}{{Re}}`
 .. |project| replace:: {project}
 """
 
@@ -142,12 +141,16 @@ mathjax3_config = {
         "macros": {
             "mrm": [r"\mathrm{#1}", 1],
             # derivative sign
-            "d": r"\mrm{d}",
+            "dd": r"\mrm{d}",
             "mdot": r"\dot{m}",
             # ordinary derivative
-            "dv": [r"\frac{\d #1}{\d #2}", 2],
+            "dv": [r"\frac{\dd #1}{\dd #2}", 2],
+            # inline form
+            "dvi": [r"\dd #1 / \dd #2", 2],
             # partial derivative
             "pdv": [r"\frac{\partial #1}{\partial #2}", 2],
+            # lambda derivative
+            "dlam": r"\dv{\lambda}{Re}",
             # regime subscripts in mathrm font
             "rlam": r"{\mrm{lam}}",
             "rturb": r"{\mrm{turb}}",
