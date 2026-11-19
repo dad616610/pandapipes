@@ -140,14 +140,18 @@ rst_epilog = rf"""
 mathjax3_config = {
     "tex": {
         "macros": {
-            "d": r"\mathrm{d}",
+            "mrm": [r"\mathrm{#1}", 1],
+            # derivative sign
+            "d": r"\mrm{d}",
             "mdot": r"\dot{m}",
             # ordinary derivative
             "dv": [r"\frac{\d #1}{\d #2}", 2],
             # partial derivative
             "pdv": [r"\frac{\partial #1}{\partial #2}", 2],
-            # text subscript
-            "tsub": [r"#1_{\mathrm{#2}}", 2],
+            # regime subscripts in mathrm font
+            "rlam": r"{\mrm{lam}}",
+            "rturb": r"{\mrm{turb}}",
+            "rtrans": r"{\mrm{trans}}",
         }
     }
 }
