@@ -1,5 +1,54 @@
 Change Log
 =============
+
+.. towncrier release notes start
+
+[0.18.0] - 2026-11-28
+---------------------
+
+[ADDED]
+~~~~~~~
+
+- FrictionFactorModel protocol. Users can now implement their own friction
+  factor models and pass them to the pipeflow.
+- STANET converter imports the controller diameter `DM` next to `ZETA`
+- `calc_moody`, returning the Reynolds number, the friction factor and its mass
+  flow derivative in one call - the three values a Moody chart ties together,
+  which are only meaningful at the same operating point. It replaces the
+  removed `calc_lambda`/`calc_der_lambda` pair for callers outside the solver.
+- `inner_diameter_mm` for pressure controls as reference area of their
+  `loss_coefficient`, incl. convert_format fallback to 100 mm
+- diagnostic framework tests
+- diagnostic value checks for `press_control`, covering the controlled junction
+  and pressure as well as the new `inner_diameter_mm` and `loss_coefficient`
+
+
+[CHANGED]
+~~~~~~~~~
+
+- Friction model selection is now object‑based. Passing a string name (e.g.
+  "colebrook") is still supported for backward compatibility.
+- branches without internals no longer get an implicit dummy diameter of 100
+  mm. Components that have neither a length nor a loss coefficient (pump, flow
+  control) are frictionless by construction and use the new
+  `calculate_derivatives_hydraulic_frictionless` instead of the full
+  Darcy-Weisbach derivatives; every component for which the diameter does
+  matter now writes `D`/`DO` itself
+
+
+[FIXED]
+~~~~~~~
+
+- Check whether ConstControl element indices exist before starting a time
+  series. A missing index now produces a clear ValueError instead of an
+  unrelated error during pipeflow.
+- diagnostic `InvalidValuesCheck` now reports infinite values alongside nan.
+  `inf` passes every ">0"/">=0" restriction, so it used to slip through the
+  check for all elements
+- validating dt before initializing the time-series calculation and raising a
+  clear ValueError when it is missing
+
+
 [0.x.x] - 20xx-xx-xx
 -------------------------------
 - [ADDED] WorstPointPressureDropController for district heating networks. It keeps the pressure difference at the worst point (heat consumer with the lowest pressure difference) at a target value by adapting the circulation pump pressures, incl. tutorial WorstPointPressureDropController.ipynb.
