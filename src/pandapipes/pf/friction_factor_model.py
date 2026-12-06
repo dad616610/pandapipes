@@ -91,7 +91,7 @@ class Laminar(FrictionFactorModel):
 
         .. math::
             \lambda &= \frac{64}{Re} \\
-            \dlam &= - \frac{64}{Re^2}.
+            \dlam &= -\frac{64}{Re^2}.
         """
         lambda_ = 64 / re
         dlambda_dre = -64 / re**2
