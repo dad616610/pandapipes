@@ -124,9 +124,40 @@ config = SphinxConfig("../../pyproject.toml")
 # -- Project information -----------------------------------------------------
 
 project = config.name
-copyright = '2020-2025 by Fraunhofer Institute for Energy Economics \
-             and Energy System Technology (IEE), Kassel, and University of Kassel. All rights reserved.'
+copyright = (
+    "2020-2025 by Fraunhofer Institute for Energy Economics "
+    "and Energy System Technology (IEE), Kassel, and University of Kassel. All rights reserved."
+)
 
+# -- Substitutions -----------------------------------------------------------
+
+rst_epilog = rf"""
+.. |dlam| replace:: :math:`\idv{{\lambda}}{{Re}}`
+.. |project| replace:: {project}
+"""
+
+mathjax3_config = {
+    "tex": {
+        "macros": {
+            "mrm": [r"\mathrm{#1}", 1],
+            # derivative sign
+            "dd": r"\mrm{d}",
+            "mdot": r"\dot{m}",
+            # ordinary derivative
+            "dv": [r"\frac{\dd #1}{\dd #2}", 2],
+            # inline form of derivative
+            "idv": [r"\dd #1 / \dd #2", 2],
+            # partial derivative
+            "pdv": [r"\frac{\partial #1}{\partial #2}", 2],
+            # lambda derivative
+            "dlam": r"\dv{\lambda}{Re}",
+            # regime subscripts in mathrm font
+            "rlam": r"{\mrm{lam}}",
+            "rturb": r"{\mrm{turb}}",
+            "rtrans": r"{\mrm{trans}}",
+        }
+    }
+}
 
 
 # -- General configuration ---------------------------------------------------
