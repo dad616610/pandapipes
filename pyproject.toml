@@ -1,0 +1,23 @@
+[project]
+name = "pandapipes"
+version = "1.0.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "dad616610", email = "147147326+dad616610@users.noreply.github.com" }
+]
+requires-python = ">=3.8"
+dependencies = [
+    "matplotlib>=3.7.5",
+    "numpy<1.24",
+    "pandapower==2.4",
+    "pandas<2",
+    "pytest>=8.3.5",
+]
+
+[project.scripts]
+pandapipes = "pandapipes:main"
+
+[build-system]
+requires = ["uv_build>=0.13.10,<0.14.0"]
+build-backend = "uv_build"
